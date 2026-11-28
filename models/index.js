@@ -17,4 +17,5 @@ Object.assign(module.exports, {
   Todo: require('./Todo'),
   Challenge: require('./Challenge'),
   TimetableEntry: require('./TimetableEntry'),
+  BucketItem: require('./BucketItem'),
 });

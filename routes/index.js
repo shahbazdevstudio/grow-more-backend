@@ -17,6 +17,7 @@ const trading = require('../controllers/trading.controller');
 const notes = require('../controllers/notes.controller');
 const challenges = require('../controllers/challenges.controller');
 const timetable = require('../controllers/timetable.controller');
+const bucket = require('../controllers/bucket.controller');
 
 // ---- public ----
 router.get('/health', (_req, res) => res.json({ ok: true }));
@@ -139,6 +140,14 @@ router.post('/timetable', timetable.create);
 router.put('/timetable/:id', timetable.update);
 router.delete('/timetable/:id', timetable.remove);
 router.post('/timetable/:id/restore', timetable.restore);
+
+// ---- Bucket list ----
+router.get('/bucket', bucket.list);
+router.post('/bucket', bucket.create);
+router.put('/bucket/:id', bucket.update);
+router.put('/bucket/:id/complete', bucket.complete);
+router.delete('/bucket/:id', bucket.remove);
+router.post('/bucket/:id/restore', bucket.restore);
 
 router.get('/data/export.json', data.exportJson);
 router.get('/data/transactions.csv', data.exportCsv);

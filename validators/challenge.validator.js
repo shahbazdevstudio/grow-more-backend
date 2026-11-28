@@ -1,4 +1,5 @@
 const v = require('./common');
+const { MAX_CHALLENGE_DAYS } = require('../config/constants');
 
 const int = (x, name, min, max, def) => {
   if (x === undefined || x === null || x === '') { if (def !== undefined) return def; throw v.bad(`${name} is required.`); }
@@ -23,7 +24,7 @@ exports.parseChallenge = (b = {}) => {
     name: v.str(b.name, 'Challenge name', { required: true, max: 60 }),
     description: v.str(b.description, 'Description', { max: 300 }),
     startDate: v.dateStr(b.startDate, 'Start date', { required: false, def: null }),
-    totalDays: int(b.totalDays, 'Number of days', 1, 365),
+    totalDays: int(b.totalDays, 'Number of days', 1, MAX_CHALLENGE_DAYS),
     passPercent: int(b.passPercent, 'Pass percentage', 1, 100),
     tasks,
   };

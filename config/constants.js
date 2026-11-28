@@ -2,6 +2,10 @@ module.exports = {
   APP_VERSION: '3.0.0',
   PHASE: 3,
   PIN_LENGTH: 4,
+  // A challenge may run for up to 100 years. The cap only exists so one request can never build an unbounded response.
+  MAX_CHALLENGE_DAYS: 36500,
+  BUCKET_SCOPES: ['month', 'year', 'lifetime'],
+  BUCKET_CATEGORIES: ['travel', 'career', 'money', 'health', 'learning', 'family', 'fun', 'other'],
   // Lockout: 3 wrong PINs are tolerated, the 4th wrong PIN locks for 5 min; each later group adds 5 more.
   MAX_FREE_FAILURES: 3,
   LOCK_STEP_MINUTES: 5,

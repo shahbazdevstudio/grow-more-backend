@@ -62,7 +62,11 @@ test('validator: needs tasks, sane days/percent/points', () => {
   const ok = { name: 'X', totalDays: '30', passPercent: 80, tasks: [{ title: 'Gym', points: 10 }] };
   assert.equal(V.parseChallenge(ok).totalDays, 30);
   assert.throws(() => V.parseChallenge({ ...ok, tasks: [] }), /at least one task/);
-  assert.throws(() => V.parseChallenge({ ...ok, totalDays: 0 }), /between 1 and 365/);
+  assert.equal(V.parseChallenge({ ...ok, totalDays: 365 }).totalDays, 365);
+  assert.equal(V.parseChallenge({ ...ok, totalDays: 1000 }).totalDays, 1000); // long challenges are allowed (the old 365 cap is gone)
+  assert.equal(V.parseChallenge({ ...ok, totalDays: 36500 }).totalDays, 36500);
+  assert.throws(() => V.parseChallenge({ ...ok, totalDays: 36501 }), /between 1 and 36500/);
+  assert.throws(() => V.parseChallenge({ ...ok, totalDays: 0 }), /between 1 and 36500/);
   assert.throws(() => V.parseChallenge({ ...ok, totalDays: 2.5 }), /whole number/);
   assert.throws(() => V.parseChallenge({ ...ok, passPercent: 101 }), /between 1 and 100/);
   assert.throws(() => V.parseChallenge({ ...ok, tasks: [{ title: 'a', points: 0 }] }), /between 1 and 1000/);

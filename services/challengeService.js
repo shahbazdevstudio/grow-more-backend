@@ -31,7 +31,7 @@ async function create(userId, tz, data) {
     user: userId, name: data.name, description: data.description, startDate: data.startDate || today,
     totalDays: data.totalDays, passPercent: data.passPercent, tasks: data.tasks.map((t) => ({ title: t.title, points: t.points })),
   });
-  return M.summarize(c, today);
+  return M.summarize(c, today, { withDays: false }); // the client opens the new challenge right after, which loads the full day list
 }
 
 async function update(userId, tz, id, data) {
