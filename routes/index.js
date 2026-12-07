@@ -14,6 +14,7 @@ const data = require('../controllers/data.controller');
 const coding = require('../controllers/coding.controller');
 const daraz = require('../controllers/daraz.controller');
 const trading = require('../controllers/trading.controller');
+const demo = require('../controllers/demo.controller');
 const notes = require('../controllers/notes.controller');
 const challenges = require('../controllers/challenges.controller');
 const timetable = require('../controllers/timetable.controller');
@@ -110,6 +111,15 @@ router.post('/trading/trades', trading.createTrade);
 router.put('/trading/trades/:id', trading.updateTrade);
 router.delete('/trading/trades/:id', trading.removeTrade);
 router.post('/trading/trades/:id/restore', trading.restoreTrade);
+
+// ---- Demo (paper) trading: separate wallet + trades, live prices from CoinGecko ----
+router.get('/demo/market', demo.market);
+router.get('/demo/portfolio', demo.portfolio);
+router.get('/demo/trades', demo.listTrades);
+router.post('/demo/trades/buy', demo.buy);
+router.post('/demo/trades/:id/sell', demo.sell);
+router.post('/demo/wallet/deposit', pinLimiter, demo.deposit);
+router.post('/demo/reset', pinLimiter, demo.reset);
 
 router.get('/notes', notes.list);
 router.post('/notes', notes.create);

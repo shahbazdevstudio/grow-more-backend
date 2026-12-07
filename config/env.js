@@ -28,6 +28,11 @@ const env = {
   bcryptRounds: isTest ? 4 : 12,
   // First-run PIN: used ONLY when no owner exists yet (see config/boot.js). Remove it from .env afterwards.
   initialPin: (process.env.INITIAL_PIN || '').trim(),
+  // Live crypto prices for Demo Trading (CoinGecko). The key is optional - without it the public (slower, stricter) limits apply.
+  coingecko: {
+    apiKey: (process.env.COINGECKO_API_KEY || '').trim(),
+    apiBase: (process.env.COINGECKO_API_BASE || 'https://api.coingecko.com/api/v3').replace(/\/+$/, ''), // only overridden by tests
+  },
   // Image storage. Optional at start-up; an upload without these set answers with a clear 503.
   cloudinary: {
     cloudName: (process.env.CLOUDINARY_CLOUD_NAME || '').trim(),

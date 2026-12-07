@@ -130,3 +130,12 @@ Not built: importing/restoring a backup file, live market prices (by design), mu
 * **Reset** (`POST /api/me/reset`, Settings -> Reset): needs the PIN (counts toward the lockout) and `confirm: "RESET"`. Deletes every record of every module and re-creates the default categories; the PIN, sessions and preferences stay.
 * **To-Do filters**: `GET /api/todos?when=all|today|tomorrow|old` (+ counts per filter).
 * Tests: `npm test` (`tests/challenge.unit.test.js` is pure logic; `tests/phase4.test.js` needs MongoDB like the other API tests).
+
+## Demo (paper) trading
+Separate from the real Trading module: its own wallet (`DemoWallet`, starts at $100) and trades (`DemoTrade`), USD only, no link to accounts or the ledger.
+* Live prices: `GET /api/demo/market` -> CoinGecko top 100 (icons, price, 24h, market cap), cached in memory (60 s; the Update button is limited to once per 15 s).
+  Set `COINGECKO_API_KEY` (Demo key) in the **Backend** environment. The key never reaches the browser. Trades always execute at the server's price.
+* Add funds (`POST /demo/wallet/deposit`) and reset (`POST /demo/reset`) require the app PIN (wrong PINs count toward the normal lockout).
+* The all-data reset in Settings also clears the demo account. Tests: `tests/demo.unit.test.js`, `tests/demo.test.js` (use a fake CoinGecko server).
+* Frontend: `Frontend/pages/demoTrading.js`, reached from the "Switch to Demo Trading" button on the Trading page (`#/demo-trading`).
+  The Content-Security-Policy now also allows coin images from `coin-images.coingecko.com`.

@@ -18,4 +18,6 @@ Object.assign(module.exports, {
   Challenge: require('./Challenge'),
   TimetableEntry: require('./TimetableEntry'),
   BucketItem: require('./BucketItem'),
+  DemoWallet: require('./DemoWallet'),
+  DemoTrade: require('./DemoTrade'),
 });
